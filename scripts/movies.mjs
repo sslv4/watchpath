@@ -9,7 +9,7 @@ const imdb=id=>/^tt\d{7,10}$/.test(id)
 const entity=field=>field?.value?.match(/^https?:\/\/www\.wikidata\.org\/entity\/(Q[1-9]\d*)$/)?.[1]
 const label=s=>typeof s==='string'?s.replace(/[\p{C}\s]+/gu,' ').replace(/[<>`~]/g,'').trim().slice(0,160):''
 
-async function query(fetcher,sparql,pause){
+export async function query(fetcher,sparql,pause){
   try{return await request(fetcher,sparql)}
   catch(e){
     // A throttled client must wait for the service's retry window. Leave
